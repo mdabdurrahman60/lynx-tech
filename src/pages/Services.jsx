@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';import {SEO,Grid} from '../components/ui';import {services} from '../data/content';
+export default function Services(){return <section className="sec"><SEO title="Services" desc="Website design, e-commerce, web applications, redesign and maintenance."/><h1 className="mb-8 text-5xl">Our services</h1><Grid items={services}/><Link className="btn mt-8" to="/request-website">Discuss your project</Link></section>}

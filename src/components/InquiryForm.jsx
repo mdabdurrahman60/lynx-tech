@@ -1,0 +1,8 @@
+import {useState} from 'react';import {site} from '../data/site';
+export default function InquiryForm({fields,initial={}}){const[v,setV]=useState(initial),[err,setErr]=useState({}),[draft,setDraft]=useState('');
+const submit=e=>{e.preventDefault();const x={};fields.forEach(([k,l])=>{const s=(v[k]||'').trim();if(!s)x[k]=`Enter ${l.toLowerCase()}.`;else if(k==='email'&&!/^\S+@\S+\.\S+$/.test(s))x[k]='Enter a valid email address.';else if(k==='phone'&&!/^[+\d][\d\s()-]{6,}$/.test(s))x[k]='Enter a valid phone number.'});setErr(x);
+if(Object.keys(x).length){setDraft('');return}const body=fields.map(([k,l])=>`${l}: ${v[k]}`).join('\n');setDraft(`mailto:${site.email}?subject=${encodeURIComponent(v.subject||'Website request')}&body=${encodeURIComponent(body)}`)};
+return <form noValidate onSubmit={submit} className="card grid gap-4">{fields.map(([k,l,type='text',opts])=>{const p={id:k,className:'field',value:v[k]||'',onChange:e=>{setV({...v,[k]:e.target.value});setDraft('')},'aria-invalid':!!err[k]};
+return <label key={k} htmlFor={k} className="text-sm font-semibold">{l}{type==='area'?<textarea rows="4" {...p}/>:type==='select'?<select {...p}><option value="">Choose one</option>{opts.map(o=><option key={o}>{o}</option>)}</select>:<input type={type} {...p}/>}{err[k]&&<span role="alert" className="text-red-700">{err[k]}</span>}</label>})}
+{Object.keys(err).length>0&&<p role="alert" className="text-red-700">Please fix the highlighted fields.</p>}<button className="btn">Prepare email</button>
+{draft&&<p role="status" className="rounded-md bg-lynx-soft p-4">Your message is ready but has not been sent. <a className="font-bold underline" href={draft}>Open it in your email app</a> and send it.</p>}</form>}

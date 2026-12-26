@@ -1,0 +1,3 @@
+import {SEO} from '../components/ui';import InquiryForm from '../components/InquiryForm';import {categories} from '../data/categories';
+const fields=[['name','Name'],['email','Email','email'],['business','Business name'],['category','Website category','select',categories.map(c=>c.name)],['budget','Estimated budget','select',['Under $300','$300 to $1,000','Over $1,000','Not sure yet']],['features','Required features','area'],['description','Project description','area']];
+export default function RequestWebsite(){return <section className="sec !max-w-2xl"><SEO title="Request a custom website" desc="Describe your project and request a custom website."/><h1 className="mb-6 text-4xl">Request a custom website</h1><InquiryForm fields={fields}/></section>}

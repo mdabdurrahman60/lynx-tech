@@ -1,0 +1,2 @@
+import {Link} from 'react-router-dom';import {Helmet} from 'react-helmet-async';
+export default function NotFound(){return <section className="sec text-center"><Helmet><title>Page not found | Lynx Tech</title><meta name="robots" content="noindex"/></Helmet><h1 className="text-4xl">Page not found</h1><p className="my-4">Check the address or return to the homepage.</p><Link className="btn" to="/">Go home</Link></section>}

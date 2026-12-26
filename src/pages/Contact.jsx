@@ -1,0 +1,3 @@
+import {useSearchParams} from 'react-router-dom';import {SEO} from '../components/ui';import InquiryForm from '../components/InquiryForm';import {site} from '../data/site';
+const fields=[['name','Full name'],['email','Email address','email'],['phone','Phone number','tel'],['subject','Subject'],['message','Message','area']];
+export default function Contact(){const s=useSearchParams()[0].get('subject')||'';return <section className="sec grid gap-10 md:grid-cols-2"><SEO title="Contact" desc="Contact Lynx Tech about a website purchase or project."/><div><h1 className="text-5xl">Contact our team</h1><p className="mt-4">{site.email}<br/>{site.phone}<br/>{site.address}</p></div><InquiryForm key={s} fields={fields} initial={{subject:s}}/></section>}
