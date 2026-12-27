@@ -1,2 +1,2 @@
 import {SEO} from '../components/ui';
-export default function Legal({title}){return <section className="sec !max-w-3xl"><SEO title={title} desc={`${title} for Lynx Tech.`}/><h1 className="mb-6 text-4xl">{title}</h1><p>Placeholder. Replace this with text reviewed for your business and the places where you operate before launch.</p></section>}
+export default function Legal({title}){return <section className="sec !max-w-3xl"><SEO title={title} desc={`${title} information for Lynx Tech.`}/><h1 className="mb-6 text-4xl">{title}</h1><p>A complete {title.toLowerCase()} document has not been published yet. For questions about website requests or personal information submitted through this website, contact Lynx Tech at mdabdurrahmanminhaz@gmail.com.</p></section>}

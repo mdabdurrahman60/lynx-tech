@@ -1,5 +1,40 @@
-export const services=[['Website Design & Development','Sites designed and built around your goals.'],['E-commerce Development','Online stores with product and checkout flows.'],['Custom Web Applications','Tools and portals for your own processes.'],['Landing Page Development','Focused pages for campaigns and launches.'],['Website Redesign','A clearer, faster version of your current site.'],['Website Maintenance','Updates, fixes and content changes.'],['UI/UX Design','Layouts and flows people can use easily.'],['SEO-Friendly Website Development','Clean structure that search engines can read.']];
-export const values=['Professionally designed websites','Responsive across all devices','SEO-friendly development','Modern technologies','Customizable solutions','Dedicated support'];
-export const why=[['Modern design approach','Clean layouts that put your content first.'],['Mobile-first development','Designed for small screens, then scaled up.'],['SEO-friendly structure','Semantic pages and descriptive metadata.'],['Performance optimization','Lightweight pages that aim to load quickly.'],['Scalable solutions','Room to add pages and features later.'],['Reliable technical support','Help with questions and fixes.']];
-export const testimonials=[1,2,3].map(n=>({quote:'Demo testimonial. Replace with a real customer’s words, used with permission.',name:`Sample customer ${n}`}));
-export const faqs=[['What types of websites do you offer?','Business, e-commerce, portfolio, restaurant, agency, real estate, education, healthcare, travel and more.'],['Can I customize a ready-made website?','Yes. Tell us what you want changed in your inquiry.'],['Do you build custom websites?','Yes. Use the custom website request form.'],['Will my website work on mobile devices?','Our designs are built to be responsive.'],['Do you provide domain and hosting?','Contact us to discuss domain and hosting options.'],['Do you provide website maintenance?','Yes, maintenance is one of our services.'],['How can I purchase a website?','Open a website and choose Purchase inquiry.'],['How long does website development take?','It depends on scope. We confirm a timeline after reviewing your requirements.']];
+export const services=[
+  ['Website Design & Development','Plan and build responsive websites for business information, services and enquiries.'],
+  ['E-commerce Development','Discuss product catalogues, cart and checkout flows, plus required Bangladesh payment or courier integrations.'],
+  ['Custom Web Applications','Scope web tools and dashboards with accounts, workflows or database features when required.'],
+  ['Landing Page Development','Create a focused one-page layout for a single offer, campaign or enquiry goal.'],
+  ['Website Redesign','Review an existing site structure and content, then plan usability and responsiveness improvements.'],
+  ['Website Maintenance','Discuss updates, fixes and content changes for an existing website.'],
+  ['UI/UX Design','Plan page structure, navigation and responsive layouts before development.'],
+  ['SEO-Friendly Website Development','Use semantic structure, descriptive metadata and clear content hierarchy where applicable.'],
+];
+
+export const values=[
+  'Clear and honest scope',
+  'Responsive layouts',
+  'Bangladesh market awareness',
+  'Original concept previews',
+  'Direct project discussion',
+  'Practical requirements',
+];
+
+export const why=[
+  ['Clear scope','Requirements and limitations are discussed before a project begins.'],
+  ['Responsive layouts','Pages are designed to work across desktop, tablet and mobile screens.'],
+  ['Content-first structure','Page hierarchy is planned around the information customers need.'],
+  ['Bangladesh-focused requirements','Local business needs, payment and courier options can be discussed where relevant.'],
+  ['Direct contact','Project questions can be sent through the existing contact workflow.'],
+  ['Custom inquiry workflow','A request form collects the business, category, budget and required features.'],
+];
+
+export const faqs=[
+  ['What types of websites can Lynx Tech discuss?','Business, e-commerce, portfolio, restaurant, agency, real estate, education, healthcare, travel, landing pages and custom web applications.'],
+  ['Are the website listings live products?','No. The current listings are original design concepts. They are not live products or third-party websites.'],
+  ['Can I request changes to a concept?','Yes. Describe the required changes and features in the project inquiry.'],
+  ['Do you build custom websites?','A custom project can be discussed through the request form. Scope, features and pricing are confirmed after requirements are reviewed.'],
+  ['Will a website work on mobile devices?','Responsive layouts are part of the existing project approach. Final behaviour depends on the agreed project scope.'],
+  ['Do you provide domain and hosting?','Domain and hosting are not confirmed in the existing project data. Contact Lynx Tech to discuss them.'],
+  ['Do you provide website maintenance?','Maintenance can be discussed as a separate project requirement.'],
+  ['How can I request a website?','Use the purchase inquiry or custom website request form to provide your requirements.'],
+  ['How long does development take?','Timeline depends on scope and is confirmed after the requirements are reviewed.'],
+];
