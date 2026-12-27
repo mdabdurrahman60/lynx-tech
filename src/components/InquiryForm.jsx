@@ -1,14 +1,15 @@
 import emailjs from '@emailjs/browser';
-import {useState} from 'react';
+import {useRef,useState} from 'react';
 import {emailjsConfig,getMissingEmailjsConfig} from '../config/emailjs';
 import {site} from '../data/site';
 
-export default function InquiryForm({fields,initial={},emailjsEnabled=false}) {
+export default function InquiryForm({fields,initial={},emailjsEnabled=false,emailjsTemplate='contact'}) {
   const [v,setV]=useState(initial),[err,setErr]=useState({}),[draft,setDraft]=useState(''),[status,setStatus]=useState('idle');
+  const sending=useRef(false);
 
   const submit=async e=>{
     e.preventDefault();
-    if(v.website)return;
+    if(v.website||sending.current)return;
 
     const x={};
     fields.forEach(([k,l])=>{
@@ -26,14 +27,31 @@ export default function InquiryForm({fields,initial={},emailjsEnabled=false}) {
       return;
     }
 
-    const missing=getMissingEmailjsConfig();
+    const missing=getMissingEmailjsConfig(emailjsTemplate);
+    console.info('EmailJS configuration availability:',{
+      form:emailjsTemplate,
+      serviceAvailable:!!emailjsConfig.serviceId,
+      publicKeyAvailable:!!emailjsConfig.publicKey,
+      contactTemplateAvailable:!!emailjsConfig.templateId,
+      requestTemplateAvailable:!!emailjsConfig.requestTemplateId,
+      missing,
+    });
     if(missing.length){
       setStatus('error');
       console.error(`EmailJS configuration is incomplete. Missing: ${missing.join(', ')}`);
       return;
     }
 
-    const templateParams={
+    const templateParams=emailjsTemplate==='request'?{
+      name:v.name.trim(),
+      email:v.email.trim(),
+      business_name:v.business.trim(),
+      website_category:v.category.trim(),
+      estimated_budget:v.budget.trim(),
+      required_features:v.features.trim(),
+      project_description:v.description.trim(),
+      reply_to:v.email.trim(),
+    }:{
       name:v.name.trim(),
       email:v.email.trim(),
       phone:v.phone.trim(),
@@ -42,16 +60,27 @@ export default function InquiryForm({fields,initial={},emailjsEnabled=false}) {
       reply_to:v.email.trim(),
     };
     console.info('EmailJS template parameters:',Object.keys(templateParams));
+    sending.current=true;
     setStatus('sending');
     try{
-      const response=await emailjs.send(emailjsConfig.serviceId,emailjsConfig.templateId,templateParams,{publicKey:emailjsConfig.publicKey});
+      const templateId=emailjsTemplate==='request'?emailjsConfig.requestTemplateId:emailjsConfig.templateId;
+      const response=await emailjs.send(emailjsConfig.serviceId,templateId,templateParams,{publicKey:emailjsConfig.publicKey});
       console.info('EmailJS delivery succeeded:',{status:response.status,text:response.text});
       setV(initial);
       setErr({});
       setStatus('success');
     }catch(error){
-      console.error('EmailJS delivery failed:',{status:error?.status,text:error?.text});
+      console.error('EmailJS delivery failed:',{
+        status:error?.status,
+        text:error?.text,
+        form:emailjsTemplate,
+        templateAvailable:emailjsTemplate==='request'
+          ?!!emailjsConfig.requestTemplateId
+          :!!emailjsConfig.templateId,
+      });
       setStatus('error');
+    }finally{
+      sending.current=false;
     }
   };
 
